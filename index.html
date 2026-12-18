@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pelit</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #2b2b2b;
+    color: #ececec;
+    font: 17px/1.45 system-ui, sans-serif;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 12vh 20px 40px; }
+  h1 { margin: 0 0 24px; font-size: 32px; line-height: 1.1; }
+  [hidden] { display: none !important; }
+  label { display: block; margin-bottom: 6px; }
+  input[type=password] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #777;
+    border-radius: 10px;
+    background: #1c1c1c;
+    color: inherit;
+    font: inherit;
+  }
+  .remember { display: flex; align-items: center; gap: 10px; margin: 14px 0 20px; }
+  .remember input { width: 20px; height: 20px; margin: 0; accent-color: #ffd24a; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  #open {
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: #d8584c;
+    color: #fff;
+    font-weight: 700;
+  }
+  button:disabled { opacity: 0.55; cursor: default; }
+  :focus-visible { outline: 3px solid #ffd24a; outline-offset: 2px; }
+  #status { min-height: 1.5em; margin: 16px 0; color: #ffd24a; }
+  #games { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  #games button {
+    display: block;
+    width: 100%;
+    padding: 18px 20px;
+    border: 2px solid #4a4a4a;
+    border-radius: 14px;
+    background: #383838;
+    text-align: left;
+  }
+  #games button:hover { border-color: #ffd24a; }
+  #games strong { display: block; font-size: 21px; }
+  #games span { color: #c4c4c4; }
+  #logout { padding: 8px 0; border: 0; background: none; color: #c4c4c4; text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pelit</h1>
+  <form id="login" hidden>
+    <label for="password">Salasana</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <label class="remember"><input id="remember" type="checkbox" checked> Muista tällä laitteella</label>
+    <button id="open" type="submit">Avaa</button>
+  </form>
+  <ul id="games" hidden></ul>
+  <p id="status" role="status"></p>
+  <button id="logout" type="button" hidden>Unohda salasana tältä laitteelta</button>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
